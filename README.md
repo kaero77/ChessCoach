@@ -2,24 +2,25 @@
 
 ## Install and run the Windows app
 
-Run the newest `release/ChessCoach Setup *.exe` to install the app. The Windows installer includes the UI, local screenshot recognizer and model, and Stockfish 19 Lite single-threaded engine files. The installer is unsigned, so Windows may show its normal publisher warning.
+Run the newest setup file from the [latest GitHub release](https://github.com/kaero77/ChessCoach/releases/latest). It includes the UI, local screenshot recognizer and model, and Stockfish 19 Lite engine files. The installer is unsigned, so Windows may show its normal publisher warning.
 
 To rebuild from source, install Node.js and npm, then run `npm install` followed by `npm run dist`. The installer is written to `release/`.
 
 ## Features
 
-- Import a screenshot by file picker, drag and drop, or clipboard paste. Board detection normalizes the board found in the image, so no fixed screenshot dimensions are required.
+- Import a board from an image file, clipboard, drag and drop, or a one-frame capture of a screen or app window. Board recognition handles different screenshot dimensions and runs locally.
 - Select the side to move and check the detected position. A screenshot cannot recover castling rights or move history.
-- Analyze a position or play a legal local game against Stockfish.
+- Analyze a position, play Stockfish from the shown position, or use scenario mode to control both sides with legal destinations highlighted.
 - The MMR slider changes search depth and the number of displayed candidate lines. It is a coaching setting, not a calibrated rating model.
 
 ## Set up app updates
 
-The 0.3.0 installer is configured to check this repository's GitHub Releases by default. Friends can install the setup file from the [latest release](https://github.com/kaero77/ChessCoach/releases/latest); they do not need to enter a feed URL. In the app, **Check for updates** finds a published version; the user chooses **Download update**, then **Restart and install**. A custom HTTPS feed can still be entered in the app. Plain HTTP is accepted only on localhost.
+The installer is configured to check this repository's GitHub Releases by default. Friends can install the setup file from the [latest release](https://github.com/kaero77/ChessCoach/releases/latest); they do not need to enter a feed URL. In the app, **Check for updates** finds a published version; the user chooses **Download update**, then **Restart and install**. A custom HTTPS feed can still be entered in the app. Plain HTTP is accepted only on localhost.
 
-To publish an update, bump `version` in `package.json`, commit and push the changes to `main`, then create and push a matching version tag such as `v0.3.1`. The GitHub Actions workflow builds the Windows installer, creates a source archive, and publishes the installer, `latest.yml`, and `.blockmap` to a GitHub Release automatically. Keep the update repository under your control because it supplies executable updates.
+To publish an update, bump `version` in `package.json`, commit and push the changes to `main`, then create and push a matching version tag such as `v0.5.1`. The GitHub Actions workflow builds the Windows installer, creates a source archive, and publishes the installer, `latest.yml`, and `.blockmap` to a GitHub Release automatically. Keep the update repository under your control because it supplies executable updates.
 
-Screenshot images are processed in the app. They are not uploaded. The packaged app does not read or track the Chess.com screen and does not provide live-game assistance.
+Screen capture happens only when you click **Capture screen** and choose a source. ChessCoach analyzes one frame locally and immediately stops the capture; it does not follow a game or upload screenshots.
 
 See `THIRD-PARTY-NOTICES.md` for recognition model and Stockfish license details.
+
 
