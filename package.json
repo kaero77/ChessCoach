@@ -1,6 +1,6 @@
 {
   "name": "chesscoach-desktop",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Offline chess study and play against Stockfish",
   "main": "main.cjs",
@@ -57,9 +57,11 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ChessCoach-Setup-."
     }
   }
 }
+
 
 

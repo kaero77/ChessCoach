@@ -17,10 +17,11 @@ To rebuild from source, install Node.js and npm, then run `npm install` followed
 
 The installer is configured to check this repository's GitHub Releases by default. Friends can install the setup file from the [latest release](https://github.com/kaero77/ChessCoach/releases/latest); they do not need to enter a feed URL. In the app, **Check for updates** finds a published version; the user chooses **Download update**, then **Restart and install**. A custom HTTPS feed can still be entered in the app. Plain HTTP is accepted only on localhost.
 
-To publish an update, bump `version` in `package.json`, commit and push the changes to `main`, then create and push a matching version tag such as `v0.5.1`. The GitHub Actions workflow builds the Windows installer, creates a source archive, and publishes the installer, `latest.yml`, and `.blockmap` to a GitHub Release automatically. Keep the update repository under your control because it supplies executable updates.
+To publish an update, bump `version` in `package.json`, commit and push the changes to `main`, then create and push a matching version tag such as `v0.5.2`. The GitHub Actions workflow builds the Windows installer, creates a source archive, and publishes the installer, `latest.yml`, and `.blockmap` to a GitHub Release automatically. Keep the update repository under your control because it supplies executable updates.
 
 Screen capture happens only when you click **Capture screen** and choose a source. ChessCoach analyzes one frame locally and immediately stops the capture; it does not follow a game or upload screenshots.
 
 See `THIRD-PARTY-NOTICES.md` for recognition model and Stockfish license details.
+
 
 
