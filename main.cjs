@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, ipcMain } = require("electron");
+const { app, BrowserWindow, Menu, ipcMain, desktopCapturer, dialog, session } = require("electron");
 const { autoUpdater } = require("electron-updater");
 const http = require("node:http");
 const fs = require("node:fs");
@@ -99,6 +99,50 @@ ipcMain.handle("updates:install", () => autoUpdater.quitAndInstall());
 ipcMain.handle("updates:version", () => app.getVersion());
 
 app.whenReady().then(() => {
+  session.defaultSession.setDisplayMediaRequestHandler(async (request, callback) => {
+  if (!request.videoRequested || !request.securityOrigin.startsWith("http://127.0.0.1:")) {
+    callback(null);
+    return;
+  }
+  try {
+    const allSources = await desktopCapturer.getSources({
+      types: ["screen", "window"],
+      thumbnailSize: { width: 0, height: 0 },
+      fetchWindowIcons: false,
+    });
+    const screens = allSources.filter(source => source.id.startsWith("screen:"));
+    const windows = allSources.filter(source => source.id.startsWith("window:")).slice(0, 12);
+    const sources = [...screens, ...windows];
+    if (!sources.length || !updateWindow || updateWindow.isDestroyed()) {
+      callback(null);
+      return;
+    }
+    const buttons = sources.map((source, index) => {
+      const type = source.id.startsWith("screen:") ? "Screen" : "Window";
+      const name = (source.name || `${type} ${index + 1}`).replace(/[\r\n]+/g, " ").slice(0, 58);
+      return `${type}: ${name}`;
+    });
+    const cancelId = buttons.length;
+    const { response } = await dialog.showMessageBox(updateWindow, {
+      type: "question",
+      title: "Capture a study position",
+      message: "Choose a screen or app window for a one-frame local capture.",
+      buttons: [...buttons, "Cancel"],
+      defaultId: 0,
+      cancelId,
+      noLink: true,
+    });
+    if (response < 0 || response >= sources.length) {
+      callback(null);
+      return;
+    }
+    callback({ video: sources[response] });
+  } catch (error) {
+    console.error("Could not open the screen capture source picker:", error);
+    callback(null);
+  }
+});
+
   let builtFeed = "";
   try { builtFeed = JSON.parse(require("node:fs").readFileSync(path.join(__dirname, "update-source.json"), "utf8")).url || ""; } catch {}
   try {
