@@ -15,10 +15,11 @@ To rebuild from source, install Node.js and npm, then run `npm install` followed
 
 ## Set up app updates
 
-In the installed app, enter an update feed URL. For GitHub Releases, use `https://github.com/OWNER/REPO/releases/latest/download/`. Upload `latest.yml`, the setup `.exe`, and its `.blockmap` from `release/` to each GitHub release. For a self-hosted feed, put those same files in an HTTPS-served folder and enter its URL. Plain HTTP is accepted only on localhost. Friends need the same feed URL saved in their app.
+The 0.3.0 installer is configured to check this repository's GitHub Releases by default. Friends can install the setup file from the [latest release](https://github.com/kaero77/ChessCoach/releases/latest); they do not need to enter a feed URL. In the app, **Check for updates** finds a published version; the user chooses **Download update**, then **Restart and install**. A custom HTTPS feed can still be entered in the app. Plain HTTP is accepted only on localhost.
 
-For each release, bump `version` in `package.json`, run `npm install` and `npm run dist`, then upload the new `latest.yml`, installer, and blockmap. **Check for updates** finds the release; the user chooses **Download update**, then **Restart and install**. Keep the update feed under your control because it supplies executable updates.
+To publish an update, bump `version` in `package.json`, commit and push the changes to `main`, then create and push a matching version tag such as `v0.3.1`. The GitHub Actions workflow builds the Windows installer, creates a source archive, and publishes the installer, `latest.yml`, and `.blockmap` to a GitHub Release automatically. Keep the update repository under your control because it supplies executable updates.
 
 Screenshot images are processed in the app. They are not uploaded. The packaged app does not read or track the Chess.com screen and does not provide live-game assistance.
 
 See `THIRD-PARTY-NOTICES.md` for recognition model and Stockfish license details.
+
