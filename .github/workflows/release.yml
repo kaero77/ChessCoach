@@ -1,0 +1,52 @@
+name: Build and publish ChessCoach
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configure release feed
+        id: metadata
+        shell: pwsh
+        run: |
+          $feed = "https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/"
+          @{ url = $feed } | ConvertTo-Json | Set-Content -LiteralPath update-source.json -Encoding utf8
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows installer
+        run: npm run dist
+
+      - name: Package source archive
+        shell: pwsh
+        run: git archive --format=zip --output="ChessCoach-source-${{ steps.metadata.outputs.VERSION }}.zip" HEAD
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" `
+            --title "ChessCoach ${{ steps.metadata.outputs.VERSION }}" `
+            --generate-notes `
+            release/*.exe release/*.blockmap release/latest.yml "ChessCoach-source-${{ steps.metadata.outputs.VERSION }}.zip"

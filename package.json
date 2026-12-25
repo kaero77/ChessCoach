@@ -1,0 +1,63 @@
+{
+  "name": "chesscoach-desktop",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Offline chess study and play against Stockfish",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node scripts/copy-assets.cjs && vite build",
+    "start": "node scripts/copy-assets.cjs && vite build && electron .",
+    "dist": "node scripts/copy-assets.cjs && vite build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.9"
+  },
+  "devDependencies": {
+    "@scoriiu/fenshot": "0.1.6",
+    "chess.js": "1.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "onnxruntime-web": "1.26.0",
+    "stockfish": "19.0.2",
+    "vite": "7.2.2"
+  },
+  "allowScripts": {
+    "electron": true,
+    "esbuild": true
+  },
+  "build": {
+    "appId": "org.chesscoach.study",
+    "productName": "ChessCoach",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "main.cjs",
+      "preload.cjs",
+      "update-source.json",
+      "package.json",
+      "THIRD-PARTY-NOTICES.md"
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/kaero77/ChessCoach/releases/latest/download/"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
