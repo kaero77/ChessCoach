@@ -1,6 +1,6 @@
 {
   "name": "chesscoach-desktop",
-  "version": "0.5.12",
+  "version": "0.5.13",
   "private": true,
   "description": "Offline chess study and play against Stockfish",
   "main": "main.cjs",
